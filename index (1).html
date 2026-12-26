@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>اپلیکیشن دستیار کالیبراسیون بذرکار گندم</title>
+<style>
+:root{--green:#2e5d23;--green2:#3f7a30;--bg:#eef2e6;--card:#ffffff;--text:#1d2a1a;--muted:#5b6b57;--warn:#8a5a00;--warnbg:#fff6e0;--err:#a11;--line:#d7e0cd}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+header{background:var(--green);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:1.45rem}
+header p{margin:4px 0 0;opacity:.92;font-size:.95rem}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:1.12rem;color:var(--green)}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select{width:100%;padding:11px;border:1px solid #b9c8ab;border-radius:10px;font:inherit;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--green2);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
+button:active{background:var(--green)}
+.result{display:none;background:#f2f8ec;border:1px solid #cfe3bd;border-radius:12px;padding:14px;margin-top:14px}
+.result b{color:var(--green)}
+.error{display:none;background:#fdecec;border:1px solid #f3c2c2;color:var(--err);border-radius:12px;padding:12px;margin-top:14px}
+.warn{background:var(--warnbg);border:1px solid #eed9a3;color:var(--warn);border-radius:12px;padding:12px;margin-top:14px}
+.note{color:var(--muted);font-size:.92rem}
+ol{padding-right:22px;margin:8px 0}
+footer{text-align:center;color:var(--muted);padding:18px 12px 30px;font-size:.92rem}
+.big{font-size:1.15rem}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:1.05rem;font-weight:700;letter-spacing:.5px">اپلیکیشن</div>
+<h1>⚙️ دستیار کالیبراسیون بذرکار گندم</h1>
+<p style="font-size:.85rem">طراحی و تدوین: دکتر منوچهر سیاح‌فر، عضو هیئت علمی مرکز تحقیقات و آموزش کشاورزی و منابع طبیعی لرستان</p>
+</header>
+<main>
+
+<section class="card">
+<h2>۱) انتخاب بذرکار</h2>
+<label for="model">مدل بذرکار</label>
+<select id="model">
+<option value="">دستگاه دیگر ـ ورود دستی مشخصات</option>
+<optgroup label="ماشین‌زراعت همدان">
+<option value="2.38|17|14">خطی‌کار MZKR2.5 (۱۷ ردیف)</option>
+<option value="2.88|21|13.5">خطی‌کار MZKR3 (۲۱ ردیف)</option>
+<option value="2.275|17|">کارون پلاس دیسکی MZFCM17 (۱۷ ردیف)</option>
+<option value="2.805|21|">کارون پلاس دیسکی MZFCM21 (۲۱ ردیف)</option>
+<option value="2.90|21|">ماد MZ-K3-21 (۲۱ ردیف)</option>
+<option value="3.00|21|">الکترو ماد MZ-EK3-21-21 (۲۱ ردیف)</option>
+</optgroup>
+<optgroup label="ماشین برزگر همدان">
+<option value="2.375|19|12.5">DIANA مدل 2519 (۱۹ ردیف)</option>
+<option value="2.875|23|12.5">DIANA مدل 3023 (۲۳ ردیف)</option>
+<option value="2.465|17|14.5">PERSIA دیسکی مدل 2517 (۱۷ ردیف)</option>
+<option value="2.295|17|13.5">Alborz مدل 2517 (۱۷ ردیف)</option>
+<option value="2.835|21|13.5">Alborz مدل 3021 (۲۱ ردیف)</option>
+<option value="3.24|24|13.5">Alborz مدل 3024 (۲۴ ردیف)</option>
+</optgroup>
+<optgroup label="سایر سازندگان ایرانی ـ مشخصات دستی وارد شود">
+<option value="||">سازه‌کشت بوکان ـ آسکه ۲۰۰۰ (کشت مستقیم)</option>
+<option value="||">کشت‌گستر ـ خطی‌کار غلات</option>
+<option value="||">آبیدر کشت دهگلان ـ SK3_15_21</option>
+<option value="2.875|23|12.5">ماشین برزگر خاوری (۲۳ ردیف)</option>
+</optgroup>
+</select>
+<p class="note">عرض کار و تعداد ردیف مدل‌های دارای مشخصات منتشرشده خودکار پر می‌شود؛ قطر چرخ محرک هیچ مدلی در منبع عمومی پیدا نشد و باید روی دستگاه اندازه‌گیری شود. مشخصات پیش‌فرض را با پلاک و دفترچه دستگاه خودتان تطبیق دهید.</p>
+
+<div class="row">
+<div><label for="width">عرض کار مفید (متر)</label><input id="width" type="number" inputmode="decimal" step="0.01" placeholder="مثلاً ۳"></div>
+<div><label for="wheel">قطر چرخ محرک (سانتی‌متر)</label><input id="wheel" type="number" inputmode="decimal" step="0.5" placeholder="مثلاً ۶۰"></div>
+</div>
+<div class="row">
+<div><label for="rows">تعداد ردیف</label><input id="rows" type="number" inputmode="numeric" step="1" placeholder="مثلاً ۲۱"></div>
+<div><label for="spacing">فاصله ردیف (سانتی‌متر)</label><input id="spacing" type="number" inputmode="decimal" step="0.1" placeholder="مثلاً ۱۳٫۵"></div>
+</div>
+<p class="note">اگر عرض کار را نمی‌دانید، تعداد ردیف و فاصله ردیف را وارد کنید تا عرض کار از آن‌ها حساب شود.</p>
+</section>
+
+<section class="card">
+<h2>۲) میزان بذر هدف و سطح آزمون</h2>
+<label for="mode">روش تعیین میزان بذر هدف</label>
+<select id="mode">
+<option value="kg">کیلوگرم در هکتار</option>
+<option value="seed">دانه در مترمربع + وزن هزار دانه</option>
+</select>
+<div id="kgBox"><label for="targetKg">میزان بذر هدف (کیلوگرم در هکتار)</label><input id="targetKg" type="number" inputmode="decimal" step="1" placeholder="مثلاً ۱۸۰"></div>
+<div id="seedBox" style="display:none">
+<div class="row">
+<div><label for="density">تراکم هدف (دانه در مترمربع)</label><input id="density" type="number" inputmode="decimal" step="1" placeholder="مثلاً ۳۵۰"></div>
+<div><label for="tkw">وزن هزار دانه (گرم)</label><input id="tkw" type="number" inputmode="decimal" step="0.1" placeholder="مثلاً ۴۰"></div>
+</div>
+</div>
+<label for="area">سطح آزمون (مترمربع)</label>
+<select id="area">
+<option value="100">۱۰۰ مترمربع ـ آزمون سریع</option>
+<option value="500">۵۰۰ مترمربع</option>
+<option value="1000" selected>۱۰۰۰ مترمربع ـ یک‌دهم هکتار، دقیق‌تر</option>
+</select>
+<button id="calcBtn" type="button">محاسبه آزمون کالیبراسیون</button>
+<div class="error" id="err1"></div>
+<div class="result" id="res1"></div>
+</section>
+
+<section class="card">
+<h2>۳) اصلاح تنظیم پس از توزین</h2>
+<p class="note">آزمون را انجام دهید، بذر جمع‌شده از همه ردیف‌ها را وزن کنید و وزن واقعی را اینجا وارد کنید.</p>
+<label for="actualKg">وزن واقعی بذر جمع‌شده در آزمون (کیلوگرم)</label>
+<input id="actualKg" type="number" inputmode="decimal" step="0.01" placeholder="مثلاً ۱۶٫۵">
+<button id="fixBtn" type="button">بررسی خطا و جهت اصلاح تنظیم</button>
+<div class="error" id="err2"></div>
+<div class="result" id="res2"></div>
+</section>
+
+<section class="card">
+<h2>📋 راهنمای گام‌به‌گام کالیبراسیون در مزرعه</h2>
+<ol>
+<li>مخزن را با همان بذر محموله‌ای که قرار است کاشته شود پر کنید؛ با تغییر بذر یا مزرعه، کالیبراسیون را تکرار کنید.</li>
+<li>لوله‌های سقوط را از شیاربازکن جدا کنید و زیر هر ردیف کیسه یا ظرف بگذارید تا بذر همه ردیف‌ها جمع شود.</li>
+<li>مسافت آزمون محاسبه‌شده را روی زمین صاف علامت بزنید؛ یا چرخ محرک را به تعداد دور محاسبه‌شده بچرخانید.</li>
+<li>با سرعت پیشروی معمول کاشت حرکت کنید، بذر جمع‌شده را با ترازوی دقیق وزن کنید و در بخش ۳ وارد کنید.</li>
+<li>اگر خطا بیش از حدود ۵ درصد بود، دریچه یا اهرم تنظیم موزع را به نسبت خطا کم یا زیاد کنید و آزمون را تکرار کنید تا به میزان هدف برسید.</li>
+<li>در شروع کاشت، عمق قرارگیری بذر را در چند نقطه با خط‌کش بررسی کنید؛ برای گندم معمولاً عمق ۳ تا ۵ سانتی‌متر هدف است، مگر توصیه محلی دیگری داشته باشید.</li>
+<li>فاصله ردیف‌ها و یکنواختی ریزش هر ردیف را بررسی کنید؛ ردیفی که بذر نمی‌ریزد یا کم می‌ریزد نشانه گرفتگی لوله یا خرابی موزع است.</li>
+</ol>
+<div class="warn">⚠️ این برنامه جای آزمون واقعی مزرعه را نمی‌گیرد. کالیبراسیون نهایی باید با بذر واقعی همان محموله و توزین انجام شود. لغزش چرخ محرک در خاک نرم یا مرطوب، سرعت پیشروی و وضعیت خاک نتیجه را تغییر می‌دهند؛ در مزرعه، پس از کاشت چند ردیف اول، مصرف بذر را دوباره با سطح کاشته‌شده تطبیق دهید.</div>
+</section>
+
+<section class="card">
+<h2>🎯 دقت این برنامه چقدر است؟</h2>
+<p>محاسبه برنامه دقیق است، چون فرمولش ساده و قطعی است: مسافت آزمون از سطح آزمون و عرض کار، تعداد دور چرخ از محیط چرخ محرک و مقدار بذر مورد انتظار از میزان هدف در هکتار به دست می‌آید. اما دقت نتیجه در مزرعه به اندازه‌گیری‌های خود شما بستگی دارد:</p>
+<ul>
+<li>قطر یا محیط چرخ محرک اگر اشتباه اندازه گرفته شود، همه عددها به همان نسبت خطا پیدا می‌کنند؛ محیط چرخ را با متر روی خود چرخ اندازه بگیرید.</li>
+<li>لغزش چرخ در خاک نرم یا مرطوب می‌تواند چند درصد اختلاف بسازد؛ برای همین آزمون را در شرایط واقعی مزرعه انجام دهید، نه فقط با چرخاندن چرخ در هوا.</li>
+<li>اصلاح تنظیم با نسبت خطا انجام می‌شود و فرضش این است که دریچه یا اهرم تنظیم تقریباً خطی عمل می‌کند؛ در عمل کاملاً خطی نیست، پس بعد از اصلاح، آزمون دوم لازم است.</li>
+<li>با اندازه‌گیری درست، آزمون در مزرعه و یک بار تکرار پس از اصلاح، معمولاً می‌شود به خطای حدود ۳ تا ۵ درصد نسبت به میزان هدف رسید؛ بدون تکرار آزمون، خطا بیشتر می‌ماند.</li>
+</ul>
+<p>مشخصات مدل‌های بذرکار در این برنامه، عرض کار و تعداد ردیف، از اطلاعات منتشرشده سازنده‌ها گرفته شده است.</p>
+</section>
+
+</main>
+<footer>
+طراحی و تدوین: دکتر منوچهر سیاح‌فر، عضو هیئت علمی مرکز تحقیقات و آموزش کشاورزی و منابع طبیعی لرستان
+</footer>
+
+<script>
+var fa=function(n,d){return Number(n).toLocaleString('fa-IR',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?1:d});};
+var $=function(id){return document.getElementById(id);};
+var last=null;
+$('model').addEventListener('change',function(){
+  var v=this.value.split('|');
+  if(v[0])$('width').value=v[0];
+  if(v[1])$('rows').value=v[1];
+  if(v[2])$('spacing').value=v[2];
+});
+$('mode').addEventListener('change',function(){
+  $('kgBox').style.display=this.value==='kg'?'block':'none';
+  $('seedBox').style.display=this.value==='seed'?'block':'none';
+});
+function showErr(id,msg){var e=$(id);e.textContent=msg;e.style.display=msg?'block':'none';}
+$('calcBtn').addEventListener('click',function(){
+  showErr('err1','');$('res1').style.display='none';
+  var width=parseFloat($('width').value), rows=parseFloat($('rows').value), spacing=parseFloat($('spacing').value);
+  if(!(width>0)&&rows>0&&spacing>0){width=rows*spacing/100;$('width').value=width.toFixed(3);}
+  var wheel=parseFloat($('wheel').value);
+  var target;
+  if($('mode').value==='kg'){target=parseFloat($('targetKg').value);}
+  else{
+    var den=parseFloat($('density').value), tkw=parseFloat($('tkw').value);
+    if(!(den>=50&&den<=800))return showErr('err1','تراکم هدف باید بین ۵۰ تا ۸۰۰ دانه در مترمربع باشد.');
+    if(!(tkw>=10&&tkw<=80))return showErr('err1','وزن هزار دانه باید بین ۱۰ تا ۸۰ گرم باشد.');
+    target=den*tkw/100;
+  }
+  var area=parseFloat($('area').value);
+  if(!(width>=0.5&&width<=12))return showErr('err1','عرض کار را درست وارد کنید؛ بین ۰٫۵ تا ۱۲ متر، یا تعداد ردیف و فاصله ردیف را وارد کنید.');
+  if(!(wheel>=20&&wheel<=150))return showErr('err1','قطر چرخ محرک را روی دستگاه اندازه بگیرید و بین ۲۰ تا ۱۵۰ سانتی‌متر وارد کنید.');
+  if(!(target>=5&&target<=600))return showErr('err1','میزان بذر هدف باید بین ۵ تا ۶۰۰ کیلوگرم در هکتار باشد.');
+  var dist=area/width;
+  var circ=Math.PI*wheel/100;
+  var turns=dist/circ;
+  var expectedKg=target*area/10000;
+  last={width:width,wheel:wheel,target:target,area:area,dist:dist,turns:turns,expectedKg:expectedKg};
+  $('res1').innerHTML='<p class="big">میزان بذر هدف: <b>'+fa(target,1)+' کیلوگرم در هکتار</b></p>'
+    +'<p>مسافت پیمایش آزمون: <b>'+fa(dist,1)+' متر</b></p>'
+    +'<p>تعداد دور چرخ محرک: <b>'+fa(turns,1)+' دور</b> (محیط چرخ '+fa(circ,2)+' متر)</p>'
+    +'<p>بذر مورد انتظار در آزمون '+fa(area,0)+' مترمربعی: <b>'+fa(expectedKg,2)+' کیلوگرم</b> ('+fa(expectedKg*1000,0)+' گرم)</p>'
+    +'<p class="note">بذر همه ردیف‌ها را جمع و وزن کنید، سپس وزن واقعی را در بخش ۳ وارد کنید.</p>';
+  $('res1').style.display='block';
+});
+$('fixBtn').addEventListener('click',function(){
+  showErr('err2','');$('res2').style.display='none';
+  if(!last)return showErr('err2','اول آزمون کالیبراسیون را در بخش ۲ محاسبه کنید.');
+  var actual=parseFloat($('actualKg').value);
+  if(!(actual>0&&actual<=500))return showErr('err2','وزن واقعی بذر جمع‌شده را به کیلوگرم و بزرگ‌تر از صفر وارد کنید.');
+  var actualRate=actual*10000/last.area;
+  var err=(actualRate-last.target)/last.target*100;
+  var ratio=last.target/actualRate;
+  var msg;
+  if(Math.abs(err)<=5){
+    msg='✅ خطا در محدوده قابل قبول است؛ تنظیم دستگاه را نگه دارید و کاشت را شروع کنید. در چند ردیف اول، عمق کاشت و مصرف بذر را دوباره بررسی کنید.';
+  }else if(err>0){
+    msg='⬇️ دستگاه '+fa(Math.abs(err),1)+' درصد بیشتر از هدف می‌ریزد؛ دریچه یا اهرم تنظیم موزع را حدود '+fa((1-ratio)*100,1)+' درصد ببندید یا کم کنید، سپس آزمون را تکرار کنید.';
+  }else{
+    msg='⬆️ دستگاه '+fa(Math.abs(err),1)+' درصد کمتر از هدف می‌ریزد؛ دریچه یا اهرم تنظیم موزع را حدود '+fa((ratio-1)*100,1)+' درصد بازتر یا بیشتر کنید، سپس آزمون را تکرار کنید.';
+  }
+  $('res2').innerHTML='<p class="big">میزان واقعی ریزش: <b>'+fa(actualRate,1)+' کیلوگرم در هکتار</b></p>'
+    +'<p>میزان هدف: <b>'+fa(last.target,1)+' کیلوگرم در هکتار</b> ـ خطا: <b>'+(err>0?'+':'')+fa(err,1)+' درصد</b></p>'
+    +'<p>'+msg+'</p>'
+    +'<p class="note">نسبت اصلاح تنظیم: '+fa(ratio,3)+' برابر وضعیت فعلی. پس از هر اصلاح، آزمون توزین را تکرار کنید؛ لغزش چرخ و سرعت پیشروی در مزرعه می‌تواند نتیجه را تغییر دهد.</p>';
+  $('res2').style.display='block';
+});
+</script>
+</body>
+</html>
